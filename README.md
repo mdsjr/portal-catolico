@@ -1,58 +1,80 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Católico
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal web para acender velas online de um jeito simples, em poucos cliques e pelo celular.
+É feito para devotos que querem registrar uma intenção, compartilhar sua vela e conhecer mais sobre Nossa Senhora Aparecida, São Carlo Acutis e a fé católica.
 
-## About Laravel
+## Status
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+🚧 **Em desenvolvimento.** O projeto está no início: a base em Laravel está criada e as funcionalidades abaixo ainda serão construídas.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Funcionalidades do MVP
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Pronto
 
-## Learning Laravel
+Nenhuma funcionalidade concluída ainda.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Planejado
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- [ ] Acender uma vela simples sem cadastro, que fica acesa por 12 horas
+- [ ] Acender uma vela especial com cadastro, que fica acesa por 48 horas
+- [ ] Escrever uma intenção, pública ou privada
+- [ ] Escolher se o nome aparece na vela pública
+- [ ] Ver as velas e intenções públicas de outros devotos
+- [ ] Compartilhar o link da vela
+- [ ] Contar a história de uma graça alcançada
+- [ ] Moderar os textos públicos
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Tecnologias
 
-## Agentic Development
+- **Back-end:** PHP e Laravel 13
+- **Front-end:** Blade, Tailwind CSS e Alpine.js
+- **Banco de dados:** SQLite
+- **Testes:** Pest
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Como rodar localmente
+
+### Pré-requisitos
+
+- [Git](https://git-scm.com/)
+- PHP 8.4.1 ou superior
+- [Composer](https://getcomposer.org/)
+- [Node.js](https://nodejs.org/) 22.12 ou superior, com npm
+
+### Instalação
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/mdsjr/portal-catolico.git
+cd portal-catolico
+composer run setup
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+O script `setup` instala as dependências, cria o arquivo `.env`, gera a chave da aplicação, cria as tabelas do banco e compila o front-end.
 
-## Contributing
+Para fazer o mesmo passo a passo:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+php -r "file_exists('.env') || copy('.env.example', '.env');"
+php artisan key:generate
+php artisan migrate --force
+npm install --ignore-scripts
+npm run build
+```
 
-## Code of Conduct
+### Iniciar o projeto
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer run dev
+```
 
-## Security Vulnerabilities
+Depois, abra no navegador o endereço que aparecer no terminal.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Rodar os testes
 
-## License
+```bash
+composer run test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Autor
+
+Desenvolvido por **Moacir Domingos**: [GitHub](https://github.com/mdsjr) | [LinkedIn](https://www.linkedin.com/in/moacirdsjr)
